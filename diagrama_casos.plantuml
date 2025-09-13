@@ -1,0 +1,29 @@
+@startuml casossusuerteinventario
+left to right direction
+actor "estudiante" as est
+actor "docente" as doc
+actor "administrador" as admin
+actor "Sistema calendario" as cal
+
+rectangle "Sistema universidad reserva" {
+    usecase " disponibilidad salones" as UC1
+    usecase "Realizar reserva" as UC2
+    usecase "Gestionar salones" as UC3
+    usecase "Gestionar usuarios" as UC4
+    usecase "gestionar permisos" as UC5
+    usecase "sincronizar calendario academico" as UC6
+    usecase "Recibi" as UC7
+    }
+
+est --> UC1
+est --> UC2
+est --> UC3
+
+doc --> UC1
+doc--> UC3
+doc --> UC4
+admin --> UC4
+admin --> UC5
+admin --> UC6
+cal --> UC7
+@enduml

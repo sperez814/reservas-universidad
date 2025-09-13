@@ -1,0 +1,36 @@
+@startuml clasesreservauniversidad
+
+
+class usuario {
+    -id: string
+    -nombre: string
+    -correo: string
+    -tipo:string
+    +login(): boolean
+    +verdisponibilidad: list<salon>
+    +hacerReserva:reserva
+    +cancelarReservacion: boolean
+}
+
+class estudiante{
+    -carrera: string
+    -categoria: string
+}
+
+class adminitrativo{
+    -area:string
+}
+class sistemaNotificaciones {
+  + enviarConfirmacion(): Boolean
+  + enviarRecordatorio(): Boolean
+  + notificarConflicto(): Boolean
+  + notificarCancelacion(): Boolean
+}
+
+class permiso {
+  - tipoUsuario: String
+  - recursosPermitidos: List<String>
+  - accionesPermitidas: List<String>
+  + validarPermiso(): Boolean
+}
+@enduml
